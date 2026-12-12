@@ -115,6 +115,21 @@ const medicalWebPageJsonLd = {
   },
 };
 
+const videoJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "Проетцин® (Proetsin): механизм действия при инфекциях носа и дыхательных путей",
+  description:
+    "Проетцин® (PROETSIN®): механизм действия и клинические данные при инфекциях носа и дыхательных путей.",
+  thumbnailUrl: ["https://proetsinsirop.uz/videos/proetsin.jpg"],
+  contentUrl: "https://serron.uz/videos/proetsin.mp4",
+  embedUrl: "https://proetsinsirop.uz/#video",
+  uploadDate: "2026-12-12T00:00:00+05:00",
+  duration: "PT5M37S",
+  inLanguage: "uz",
+  publisher: { "@type": "Organization", name: "Spring Pharmaceutic" },
+};
+
 export default function Home() {
   return (
     <>
@@ -131,6 +146,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(medicalWebPageJsonLd),
         }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd) }}
       />
       <div className="xl:max-w-[1110px] my-0 mx-auto w-[90%]">
         <header className="h-[80px] flex items-center justify-between">
@@ -200,6 +219,28 @@ export default function Home() {
                   priority
                 />
               </div>
+            </section>
+
+            <section id="video" aria-labelledby="video-heading" className="mt-8 mb-6 max-w-[800px] mx-auto">
+              <h2 id="video-heading" className="text-xl md:text-2xl text-[#0C54A0] font-semibold font-roboto mb-3">
+                Видео о препарате Проетцин®
+              </h2>
+              <video
+                className="w-full aspect-video rounded-lg bg-black"
+                controls
+                preload="none"
+                playsInline
+                poster="/videos/proetsin.jpg"
+                width={1920}
+                height={1080}
+                aria-label={videoJsonLd.description}
+                data-video-title="Proetsin sirop"
+              >
+                <source src="https://serron.uz/videos/proetsin.mp4" type="video/mp4" />
+              </video>
+              <p className="text-slate-600 text-[13px] md:text-[14px] mt-2">
+                {videoJsonLd.description} Видео на узбекском языке.
+              </p>
             </section>
 
             <section className="text-[14px] md:text-[16px] font-roboto font-light text-justify leading-relaxed max-w-[700px] px-4 md:px-6">

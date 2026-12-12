@@ -1,30 +1,8 @@
 /** @type {import('next').NextConfig} */
+// Static export, served by nginx from /opt/proetsinsirop on the own server.
 const nextConfig = {
-    images: {
-        formats: ["image/webp"],
-    },
-    async headers() {
-        return [
-            {
-                source: "/proetsinsirop.webp",
-                headers: [
-                    {
-                        key: "Cache-Control",
-                        value: "public, max-age=31536000, immutable",
-                    },
-                ],
-            },
-            {
-                source: "/proetsin-logo.svg",
-                headers: [
-                    {
-                        key: "Cache-Control",
-                        value: "public, max-age=31536000, immutable",
-                    },
-                ],
-            },
-        ];
-    },
+  output: 'export',
+  images: { unoptimized: true },
 };
 
 module.exports = nextConfig;
